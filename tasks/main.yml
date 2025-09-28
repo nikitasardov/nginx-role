@@ -1,0 +1,23 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+  tags:
+    - nginx
+    - install
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+  tags:
+    - nginx
+    - install
+- name: Start nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+  when: not ansible_check_mode
+  tags:
+    - nginx
+    - start
